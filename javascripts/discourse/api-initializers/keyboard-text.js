@@ -1,6 +1,7 @@
 import { apiInitializer } from "discourse/lib/api";
+import I18n from "I18n";
 
-export default apiInitializer((/* api */) => {
+export default apiInitializer((api) => {
 
   $(document).ready(function() {
     let currentLocale = I18n.currentLocale(); 
