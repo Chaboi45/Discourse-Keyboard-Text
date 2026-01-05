@@ -1,4 +1,8 @@
-<script type="text/discourse-plugin" version="0.8">
+import { apiInitializer } from "discourse/lib/api";
+import I18n from "I18n";
+
+export default apiInitializer((api) => {
+
   $(document).ready(function() {
     let currentLocale = I18n.currentLocale(); 
     //Configure I18n
@@ -23,4 +27,4 @@
       }
     });
   });
-</script>
+});
