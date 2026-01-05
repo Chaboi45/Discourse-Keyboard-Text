@@ -1,0 +1,29 @@
+import { apiInitializer } from "discourse/lib/api";
+
+export default apiInitializer((/* api */) => {
+
+  $(document).ready(function() {
+    let currentLocale = I18n.currentLocale(); 
+    //Configure I18n
+    I18n.translations[currentLocale].js.composer.text = "Type Keyboard Text Here";
+    I18n.translations[currentLocale].js.title_a = "Insert Keyboard Input Element";
+  });
+  //Create Toolbar in composer
+  api.onToolbarCreate(function(toolbar) {
+    toolbar.addButton({
+      trimLeading: true,
+      id: "buttonID",
+      group: "insertions",
+      
+      icon: 'keyboard',
+      title: "title_a",
+      perform: function(e) {
+        return e.applySurround(
+          '<kbd>',
+          "</kbd>",
+          "text"
+        );
+      }
+    });
+  });
+});
